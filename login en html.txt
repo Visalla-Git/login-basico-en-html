@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login con Apodo</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #111;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-box {
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    #mensaje {
+      margin-top: 15px;
+      color: cyan;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-box">
+    <h2>Login</h2>
+
+    <input type="text" id="usuario" placeholder="Usuario">
+    <input type="password" id="password" placeholder="Contraseña">
+    <input type="text" id="apodo" placeholder="Apodo (nickname)">
+
+    <button onclick="login()">Ingresar</button>
+
+    <div id="mensaje"></div>
+  </div>
+
+  <script>
+    function login() {
+      let usuario = document.getElementById("usuario").value;
+      let password = document.getElementById("password").value;
+      let apodo = document.getElementById("apodo").value;
+
+      if (usuario === "" || password === "" || apodo === "") {
+        document.getElementById("mensaje").innerText = "Completa todos los campos";
+        return;
+      }
+
+      // Simulación de login
+      document.getElementById("mensaje").innerText =
+        "Bienvenido " + apodo + " 👋";
+      
+      // Guardar apodo (simulación tipo red social)
+      localStorage.setItem("apodo", apodo);
+    }
+  </script>
+
+</body>
+</html>
